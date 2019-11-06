@@ -2,27 +2,33 @@ This is a short description of how the build system works. These notes can be mo
 
 # Working with GitHub
 The basic workflow is as follows:
-* Create a local branch
-* Do your work
-* Push to remote
-* Create pull request at Numerics88/software
-* If all tests pass, merge into
+* Create a branch `git checkout -b Name/Reason`
+* Do your work on said branch
+* Create pull request at Numerics88/<whatever-software-you're-working-on>
+* If all tests pass, merge into master
+
+This has two advantageous. First, master never breaks. Second, we can allow outside contributions without needing to add them to the organization.
 
 # Versioning software
 Since these projects were originally built using CMake, versioning is a bit of a pain. If you feel like fixing this, please do. Below is a checklist to make sure everything goes smoothly.
-* Merge your last commit to master, making sure you're happy with that this will be version X.X.X forever.
+* Merge your last commit to master, making sure you're happy with this upload being version X.X.X forever.
 * Locally, pull that commit.
 
-First, we update the files
-* 
+#### First, we update the files
+* vim CMakeLists.txt
+* Change `*_MAJOR_VERSION`, `*_MINOR_VERSION`, and `*_PATCH_VERSION` appropriately
+* Commit and push back
 
-Second, we tag the repository
-* 
+#### Second, we tag the repository
+* `git tag -a vX.Y.Z -m "Message about tag"` where X, Y, and Z match `*_MAJOR_VERSION`, `*_MINOR_VERSION`, and `*_PATCH_VERSION`, respectively
+* git push origin vX.Y.Z
 
+Tagging should spark another Azure build. Go find it and upload the conda packages!
 
 # Azure
 [Azure development operations](https://azure.microsoft.com/en-ca/services/devops/) is a collection of tools for, well, developing code. We are primarily using their [Azure Pipeline](https://azure.microsoft.com/en-ca/services/devops/pipelines/) service. If you need access, ask Steve to add you to the n88 project from the Azure devops page.
 
+## Idea of a build
 The general idea is to build the project, test the project, and create a conda package all in one. To avoid headaches, we do all this through conda-build. The advantage with using conda-build is that the whole process (new version up to conda release) is centralized. The disadvantage is that it can be VERY slow to test your projects. This isn't such an issue as you should have tested your projects locally first.
 
 The files relevant to the azure build are:
@@ -33,18 +39,35 @@ The files relevant to the azure build are:
 
 Essentially, on any pull request or commit to master, azure-pipelines.yml creates a linux, osx, and win job using their respective files. There are small nuances in each about how exactly to build and upload the artifact.
 
+## Locating Artifacts
+Artifacts are any outputs from a build, here referring to the conda-build tar ball. To find the artifacts associated with a specific build, first navigate to [Azure devops](https://dev.azure.com/) and go to the n88 organization. You may have to ask Steve to add you to the organization.
 
+#### Select the pipeline associated with the repository.
+[[images/azure/pipeline-select.png]]
 
-# Finding and Uploading Conda Packages
+#### Select the exact build you want to upload the artifacts from.
+[[images/azure/build-select.png]]
+
+#### Navigate to the summary window.
+[[images/azure/log-summary-tests.png]]
+
+#### The artifacts will be uploaded as zip files. You download them, uncompress them, and distribute.
+[[images/azure/artifacts.png]]
+
+# Uploading to Anaconda
 First, create an Anaconda account and ask Steve to add you to the [Numerics88](https://anaconda.org/Numerics88) organization.
 
-You'll need to create a conda environment with everything we need for building.
+You'll need to create a local conda environment with everything we need for building.
 ```bash
 conda create -y -n build python=3 conda-build
 conda activate build
 ```
 
+Next, after downloading and unzipping the correct artifacts, the upload procedure is rather simple:
 ```bash
 anaconda upload --user Numerics88 n88util-2.0.0-0.tar.bz2
 ```
-
+Note that you'll be asked for your username and login the first time you run `anaconda upload`. To upload to your personal conda channel (for testing purposes, etc.) you just modify user.
+```bash
+anaconda upload --user <your-conda-name> n88util-2.0.0-0.tar.bz2
+```
