@@ -21,7 +21,7 @@ Since these projects were originally built using CMake, versioning is a bit of a
 
 #### Second, we tag the repository
 * `git tag -a vX.Y.Z -m "Message about tag"` where X, Y, and Z match `*_MAJOR_VERSION`, `*_MINOR_VERSION`, and `*_PATCH_VERSION`, respectively
-* git push origin vX.Y.Z
+* `git push origin vX.Y.Z`
 
 Tagging should spark another Azure build. Go find it and upload the conda packages!
 
