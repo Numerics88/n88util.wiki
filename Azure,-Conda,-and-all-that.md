@@ -23,7 +23,7 @@ Since these projects were originally built using CMake, versioning is a bit of a
 * `git tag -a vX.Y.Z -m "Message about tag"` where X, Y, and Z match `*_MAJOR_VERSION`, `*_MINOR_VERSION`, and `*_PATCH_VERSION`, respectively
 * `git push origin vX.Y.Z`
 
-Tagging should spark another Azure build. Go find it and upload the conda packages!
+Tagging currently doesn't trigger Azure build. I go to Azure, build by hitting Queue, find the artifacts, and upload them.
 
 # Azure
 [Azure development operations](https://azure.microsoft.com/en-ca/services/devops/) is a collection of tools for, well, developing code. We are primarily using their [Azure Pipeline](https://azure.microsoft.com/en-ca/services/devops/pipelines/) service. If you need access, ask Steve to add you to the n88 project from the Azure devops page.
