@@ -71,3 +71,12 @@ Note that you'll be asked for your username and login the first time you run `an
 ```bash
 anaconda upload --user <your-conda-name> n88util-2.0.0-0.tar.bz2
 ```
+
+#### Helpful links
+[Build Variants](https://docs.conda.io/projects/conda-build/en/latest/resources/variants.html?highlight=variants#creating-conda-build-variant-config-files),
+[Anaconda compiler tools](https://docs.conda.io/projects/conda-build/en/latest/resources/compiler-tools.html),
+[conda forge config yaml](https://github.com/conda-forge/conda-forge-pinning-feedstock/blob/master/recipe/conda_build_config.yaml),
+[wget and tar Mac SDK](https://github.com/conda/conda-build/issues/3452),
+[Mac setup on azure](https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/hosted?view=azure-devops),
+[Example pure mac build](https://github.com/rdkit/rdkit/blob/master/.azure-pipelines/mac_build.yml)
+
