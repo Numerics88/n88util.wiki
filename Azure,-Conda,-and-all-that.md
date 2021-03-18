@@ -62,7 +62,7 @@ You'll need to create a local conda environment with everything we need for buil
 ```bash
 conda create -y -n build python=3 conda-build
 conda activate build
-conda isntall anaconda
+conda install anaconda
 ```
 
 Next, after downloading and unzipping the correct artifacts, the upload procedure is rather simple:
