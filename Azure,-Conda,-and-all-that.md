@@ -18,6 +18,7 @@ Since these projects were originally built using CMake, versioning is a bit of a
 * vim CMakeLists.txt
 * Change `*_MAJOR_VERSION`, `*_MINOR_VERSION`, and `*_PATCH_VERSION` appropriately
 * Commit and push back
+* NOTE: If you are working with n88tools, instead of updating CMakeLists.txt update setup.py.
 
 #### Second, we tag the repository
 * `git tag -a vX.Y.Z -m "Message about tag"` where X, Y, and Z match `*_MAJOR_VERSION`, `*_MINOR_VERSION`, and `*_PATCH_VERSION`, respectively
