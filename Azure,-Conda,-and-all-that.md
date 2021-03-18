@@ -58,11 +58,10 @@ Artifacts are any outputs from a build, here referring to the conda-build tar ba
 # Uploading to Anaconda
 First, create an Anaconda account and ask Steve to add you to the [Numerics88](https://anaconda.org/Numerics88) organization.
 
-You'll need to create a local conda environment with everything we need for building.
+You'll need to create a local conda environment with everything we need for building. (It works better if you use Anaconda than MiniConda2).
 ```bash
 conda create -y -n build python=3 conda-build
 conda activate build
-conda install anaconda
 ```
 
 Next, after downloading and unzipping the correct artifacts, the upload procedure is rather simple:
