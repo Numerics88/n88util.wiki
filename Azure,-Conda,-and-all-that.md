@@ -55,6 +55,8 @@ Artifacts are any outputs from a build, here referring to the conda-build tar ba
 #### The artifacts will be uploaded as zip files. You download them, uncompress them, and distribute.
 [[images/azure/artifacts.png]]
 
+There is a naming problem that has to be managed. Download all the Linux into one folder called Linux, all Mac into a folder called Mac, and all Windows into a folder called Windows. Then the files do not overwrite (or add -2, -3) when extracted. When uploaded, Anaconda reads meta.yaml to work it out correctly. You can see the OS has been added on Anaconda.
+
 # Uploading to Anaconda
 First, create an Anaconda account and ask Steve to add you to the [Numerics88](https://anaconda.org/Numerics88) organization.
 
